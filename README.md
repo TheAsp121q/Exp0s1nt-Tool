@@ -49,5 +49,6 @@ The intention is to allow legitimate security research and vulnerability discove
 
 Status
 Exp0s1nt is an ongoing project and continues to receive development, security improvements, and changes to its architecture.
+It can be accessed from: https://exp0sint-frontend.vercel.app
 
 Some functionality may intentionally be unavailable in the public repository.
