@@ -1,0 +1,74 @@
+[
+  {
+    "timestamp": "2026-06-15T17:46:32.522Z",
+    "ip": "::1",
+    "method": "GET",
+    "url": "/api/logs?action=delete",
+    "status": 403,
+    "queryLen": 0,
+    "durationMs": 1
+  },
+  {
+    "timestamp": "2026-06-15T17:46:32.508Z",
+    "ip": "::1",
+    "method": "DELETE",
+    "url": "/api/history/abc",
+    "status": 401,
+    "queryLen": 0,
+    "durationMs": 2
+  },
+  {
+    "timestamp": "2026-06-15T17:46:26.215Z",
+    "ip": "::1",
+    "method": "POST",
+    "url": "/api/search",
+    "status": 401,
+    "queryLen": 0,
+    "durationMs": 0
+  },
+  {
+    "timestamp": "2026-06-15T17:46:26.212Z",
+    "ip": "::1",
+    "method": "POST",
+    "url": "/api/search",
+    "status": 401,
+    "queryLen": 0,
+    "durationMs": 2
+  },
+  {
+    "timestamp": "2026-06-15T17:46:26.190Z",
+    "ip": "::1",
+    "method": "GET",
+    "url": "/api/nope",
+    "status": 404,
+    "queryLen": 0,
+    "durationMs": 1
+  },
+  {
+    "timestamp": "2026-06-15T17:46:26.146Z",
+    "ip": "::1",
+    "method": "GET",
+    "url": "/api/health",
+    "status": 200,
+    "queryLen": 0,
+    "durationMs": 9
+  },
+  {
+    "timestamp": "2026-06-15T17:45:39.524Z",
+    "ip": "::1",
+    "method": "GET",
+    "url": "/api/nope",
+    "status": 404,
+    "queryLen": 0,
+    "durationMs": 2
+  },
+  {
+    "timestamp": "2026-06-15T17:45:39.439Z",
+    "ip": "::1",
+    "method": "GET",
+    "url": "/",
+    "status": 200,
+    "queryLen": 0,
+    "durationMs": 10
+  }
+]

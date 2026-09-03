@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exp0sint | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<div id="loginView" class="view active">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-icon">E</div>
+      <div>
+        <h1>Exp0sint Admin</h1>
+        <p>Secure control panel</p>
+      </div>
+    </div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="adminUser">Username</label>
+        <input type="text" id="adminUser" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="adminPass">Password</label>
+        <input type="password" id="adminPass" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary full">Sign In</button>
+      <p id="loginMsg" class="msg"></p>
+    </form>
+  </div>
+</div>
+
+<div id="dashboardView" class="view">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">Exp0sint</div>
+      <nav class="nav">
+        <button class="nav-item active" data-panel="usersPanel" data-title="Users">Users</button>
+        <button class="nav-item" data-panel="conversationsPanel" data-title="Conversations">Conversations</button>
+        <button class="nav-item" data-panel="analyticsPanel" data-title="Analytics">Analytics</button>
+        <button class="nav-item" data-panel="logsPanel" data-title="Logs">Logs</button>
+        <button class="nav-item" data-panel="limitsPanel" data-title="Settings">Settings</button>
+      </nav>
+      <button id="logoutBtn" class="nav-item logout">Sign Out</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="pageTitle">Users</h1>
+      </header>
+
+      <div class="content">
+
+        <section id="usersPanel" class="panel active">
+          <div class="toolbar">
+            <div>
+              <h2>Customer Accounts</h2>
+              <p class="hint">Create, disable, and manage access keys.</p>
+            </div>
+            <button id="addUserBtn" class="btn btn-primary">Add Customer</button>
+          </div>
+
+          <div id="addUserForm" class="card hidden">
+            <h3>New Customer</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="newName">Name</label>
+                <input type="text" id="newName" placeholder="Customer name">
+              </div>
+              <div class="field">
+                <label for="newKey">Private Key <span class="hint-inline">(auto if empty)</span></label>
+                <div class="row">
+                  <input type="text" id="newKey" placeholder="xp0-..." spellcheck="false">
+                  <button type="button" id="genKeyBtn" class="btn btn-secondary">Generate</button>
+                </div>
+              </div>
+              <div class="field span-2">
+                <label for="newApiKey">Private API Key</label>
+                <input type="text" id="newApiKey" placeholder="token:secret" spellcheck="false">
+              </div>
+            </div>
+            <div class="row-actions">
+              <button id="saveUserBtn" class="btn btn-primary">Create</button>
+              <button id="cancelUserBtn" class="btn btn-ghost">Cancel</button>
+            </div>
+            <p id="addUserMsg" class="msg"></p>
+          </div>
+
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Private Key</th>
+                  <th>Queries</th>
+                  <th>Last Active</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="conversationsPanel" class="panel">
+          <div class="toolbar">
+            <div>
+              <h2>All Private Sessions</h2>
+              <p class="hint">Admin-only view of every customer query and result.</p>
+            </div>
+            <div class="row">
+              <input type="text" id="convSearch" class="search-input" placeholder="Filter by query...">
+              <select id="convUserFilter" class="select-input">
+                <option value="">All users</option>
+              </select>
+              <button id="refreshConvBtn" class="btn btn-secondary">Refresh</button>
+            </div>
+          </div>
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Customer</th>
+                  <th>Private Key</th>
+                  <th>Query</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="conversationsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="analyticsPanel" class="panel">
+          <div class="toolbar">
+            <div>
+              <h2>Analytics</h2>
+              <p class="hint">Live stats from users, queries, and request logs.</p>
+            </div>
+            <button id="refreshAnalyticsBtn" class="btn btn-secondary">Refresh</button>
+          </div>
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="card" style="margin-top:20px">
+            <h3>Top Users by Queries</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Queries</th>
+                  <th>Last Query</th>
+                  <th>Last Active</th>
+                </tr>
+              </thead>
+              <tbody id="topUsersBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="logsPanel" class="panel">
+          <div class="toolbar">
+            <div>
+              <h2>Request Logs</h2>
+              <p class="hint">Last 200 API requests with timing and status.</p>
+            </div>
+            <div class="row">
+              <select id="logFilter" class="select-input">
+                <option value="">All</option>
+                <option value="ok">Success only</option>
+                <option value="error">Errors only</option>
+              </select>
+              <button id="refreshLogsBtn" class="btn btn-secondary">Refresh</button>
+              <button id="clearLogsBtn" class="btn btn-danger">Clear Logs</button>
+            </div>
+          </div>
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>IP</th>
+                  <th>Method</th>
+                  <th>Path</th>
+                  <th>Status</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody id="logsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="limitsPanel" class="panel">
+          <div class="toolbar">
+            <div>
+              <h2>System Settings</h2>
+              <p class="hint">Rate limits and search constraints — applied immediately.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="grid-2">
+              <div class="field">
+                <label for="globalLimit">Global Rate Limit (req/min)</label>
+                <input type="number" id="globalLimit" min="50" max="10000">
+              </div>
+              <div class="field">
+                <label for="ipLimit">Per-IP Rate Limit (req/min)</label>
+                <input type="number" id="ipLimit" min="5" max="500">
+              </div>
+              <div class="field">
+                <label for="maxQueryLen">Max Query Length</label>
+                <input type="number" id="maxQueryLen" min="50" max="2000">
+              </div>
+              <div class="field">
+                <label for="maxResultLimit">Max Result Limit</label>
+                <input type="number" id="maxResultLimit" min="100" max="1000">
+              </div>
+            </div>
+            <div class="row-actions">
+              <button id="saveLimitsBtn" class="btn btn-primary">Save Settings</button>
+              <button id="exportPersistBtn" class="btn btn-secondary">Export Backup</button>
+            </div>
+            <p id="limitsMsg" class="msg"></p>
+            <div id="persistExport" class="hidden" style="margin-top:16px">
+              <label class="hint" style="display:block;margin-bottom:8px">Copy PERSIST_DATA to Render env vars to keep users & conversations after redeploy:</label>
+              <textarea id="persistDataOut" readonly rows="4" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px;font-family:monospace;font-size:0.75rem"></textarea>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="jsonModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">Details</h3>
+      <button id="closeModalBtn" class="btn-icon">✕</button>
+    </div>
+    <pre id="modalBody" class="modal-pre"></pre>
+  </div>
+</div>
+
+<div id="userModal" class="modal hidden">
+  <div class="modal-box wide">
+    <div class="modal-head">
+      <h3 id="userModalTitle">Manage User</h3>
+      <button id="closeUserModalBtn" class="btn-icon">✕</button>
+    </div>
+    <div class="modal-body-pad">
+      <input type="hidden" id="editUserKey">
+      <div class="field">
+        <label>Private Key</label>
+        <input type="text" id="editKeyDisplay" readonly class="mono">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="editName">Name</label>
+          <input type="text" id="editName">
+        </div>
+        <div class="field">
+          <label for="editNote">Admin Note</label>
+          <input type="text" id="editNote" placeholder="Internal note">
+        </div>
+        <div class="field span-2">
+          <label for="editApiKey">Leakosint API Key</label>
+          <input type="text" id="editApiKey" spellcheck="false">
+        </div>
+      </div>
+      <div class="row-actions" style="margin-top:16px">
+        <button id="saveEditBtn" class="btn btn-primary">Save Changes</button>
+        <button id="regenKeyBtn" class="btn btn-secondary">Regenerate Key</button>
+        <button id="clearHistoryBtn" class="btn btn-danger">Clear History</button>
+        <button id="toggleUserBtn" class="btn btn-ghost">Toggle Status</button>
+      </div>
+      <p id="userModalMsg" class="msg"></p>
+    </div>
+  </div>
+</div>
+
+<script src="/admin/admin.js"></script>
+</body>
+</html>
